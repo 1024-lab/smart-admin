@@ -4,6 +4,7 @@ import cn.dev33.satoken.annotation.SaCheckPermission;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import jakarta.validation.Valid;
 import net.lab1024.sa.base.common.controller.SupportBaseController;
 import net.lab1024.sa.base.common.domain.PageResult;
 import net.lab1024.sa.base.common.domain.RequestUser;
@@ -34,7 +35,7 @@ public class AdminOperateLogController extends SupportBaseController {
     @Operation(summary = "分页查询 @author 罗伊")
     @PostMapping("/operateLog/page/query")
     @SaCheckPermission("support:operateLog:query")
-    public ResponseDTO<PageResult<OperateLogVO>> queryByPage(@RequestBody OperateLogQueryForm queryForm) {
+    public ResponseDTO<PageResult<OperateLogVO>> queryByPage(@Valid @RequestBody OperateLogQueryForm queryForm) {
         return operateLogService.queryByPage(queryForm);
     }
 
@@ -47,7 +48,7 @@ public class AdminOperateLogController extends SupportBaseController {
 
     @Operation(summary = "分页查询当前登录人信息 @author 善逸")
     @PostMapping("/operateLog/page/query/login")
-    public ResponseDTO<PageResult<OperateLogVO>> queryByPageLogin(@RequestBody OperateLogQueryForm queryForm) {
+    public ResponseDTO<PageResult<OperateLogVO>> queryByPageLogin(@Valid @RequestBody OperateLogQueryForm queryForm) {
         RequestUser requestUser = SmartRequestUtil.getRequestUser();
         queryForm.setOperateUserId(requestUser.getUserId());
         queryForm.setOperateUserType(requestUser.getUserType().getValue());

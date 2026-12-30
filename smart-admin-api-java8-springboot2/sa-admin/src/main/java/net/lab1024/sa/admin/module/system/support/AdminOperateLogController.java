@@ -15,6 +15,7 @@ import net.lab1024.sa.base.module.support.operatelog.domain.OperateLogVO;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.validation.Valid;
 
 /**
  *  操作日志
@@ -35,7 +36,7 @@ public class AdminOperateLogController extends SupportBaseController {
     @Operation(summary = "分页查询 @author 罗伊")
     @PostMapping("/operateLog/page/query")
     @SaCheckPermission("support:operateLog:query")
-    public ResponseDTO<PageResult<OperateLogVO>> queryByPage(@RequestBody OperateLogQueryForm queryForm) {
+    public ResponseDTO<PageResult<OperateLogVO>> queryByPage(@Valid @RequestBody OperateLogQueryForm queryForm) {
         return operateLogService.queryByPage(queryForm);
     }
 
@@ -48,7 +49,7 @@ public class AdminOperateLogController extends SupportBaseController {
 
     @Operation(summary = "分页查询当前登录人信息 @author 善逸")
     @PostMapping("/operateLog/page/query/login")
-    public ResponseDTO<PageResult<OperateLogVO>> queryByPageLogin(@RequestBody OperateLogQueryForm queryForm) {
+    public ResponseDTO<PageResult<OperateLogVO>> queryByPageLogin(@Valid @RequestBody OperateLogQueryForm queryForm) {
         RequestUser requestUser = SmartRequestUtil.getRequestUser();
         queryForm.setOperateUserId(requestUser.getUserId());
         queryForm.setOperateUserType(requestUser.getUserType().getValue());
